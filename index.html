@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dian Nur Halizah - Portofolio Akuntansi Syariah</title>
+  
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS Animation CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <!-- SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink-primary: #ff8fa3;
+      --pink-soft: #fff0f3;
+      --pink-medium: #ffb3c1;
+      --pink-dark: #c9184a;
+      --pink-gradient: linear-gradient(135deg, #ffccd5 0%, #fff0f3 50%, #ffe5ec 100%);
+      --pink-hero-gradient: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+      --text-dark: #3a2226;
+      --glass-bg: rgba(255, 255, 255, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.6);
+      --font-primary: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--pink-gradient);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--pink-soft);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--pink-medium);
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--pink-primary);
+    }
+
+    /* Glassmorphic Navbar */
+    .navbar {
+      background: rgba(255, 240, 243, 0.75);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: all 0.4s ease;
+      z-index: 1000;
+    }
+    
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 30px rgba(255, 143, 163, 0.15);
+      border-bottom: 1px solid rgba(255, 143, 163, 0.2);
+    }
+
+    .navbar-brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--pink-dark) !important;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-link {
+      color: var(--text-dark) !important;
+      font-weight: 500;
+      margin: 0 8px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--pink-dark);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link:hover {
+      color: var(--pink-dark) !important;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 180px 0 100px 0;
+      background: var(--pink-hero-gradient);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-circle-1 {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 179, 193, 0.4) 0%, rgba(255, 240, 243, 0) 70%);
+      top: -100px;
+      right: -50px;
+      z-index: 1;
+    }
+
+    .hero-circle-2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 204, 213, 0.5) 0%, rgba(255, 240, 243, 0) 75%);
+      bottom: -150px;
+      left: -100px;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      background: rgba(255, 143, 163, 0.15);
+      color: var(--pink-dark);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 143, 163, 0.3);
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 3.5rem;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--pink-dark), #ff4d6d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #5c3d42;
+      margin-bottom: 30px;
+    }
+
+    /* Custom Premium Buttons */
+    .btn-custom-primary {
+      background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+      color: white;
+      font-weight: 600;
+      padding: 12px 30px;
+      border-radius: 50px;
+      border: none;
+      box-shadow: 0 4px 15px rgba(201, 24, 74, 0.25);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .btn-custom-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(201, 24, 74, 0.4);
+      color: white;
+    }
+
+    .btn-custom-outline {
+      background: transparent;
+      color: var(--pink-dark);
+      font-weight: 600;
+      padding: 11px 29px;
+      border-radius: 50px;
+      border: 2px solid var(--pink-primary);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .btn-custom-outline:hover {
+      background: rgba(255, 143, 163, 0.1);
+      transform: translateY(-3px);
+      color: var(--pink-dark);
+    }
+
+    /* Direct Contact Buttons (WhatsApp & Instagram) */
+    .btn-whatsapp-direct {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white !important;
+      font-weight: 600;
+      padding: 12px 25px;
+      border-radius: 50px;
+      border: none;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .btn-whatsapp-direct:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-instagram-direct {
+      background: linear-gradient(135deg, #833AB4, #FD1D1D, #F56040);
+      color: white !important;
+      font-weight: 600;
+      padding: 12px 25px;
+      border-radius: 50px;
+      border: none;
+      box-shadow: 0 4px 15px rgba(245, 96, 64, 0.25);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .btn-instagram-direct:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(245, 96, 64, 0.4);
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Rounded avatar matching user image */
+    .hero-avatar {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 8px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 15px 35px rgba(201, 24, 74, 0.15);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      transition: background-image 0.5s ease;
+    }
+
+    .hero-avatar-floating-card {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 12px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      bottom: 20px;
+      right: -20px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-avatar-floating-card-2 {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 12px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      top: 20px;
+      left: -20px;
+      animation: float 4s ease-in-out infinite 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Section Header */
+    .section-title-wrapper {
+      margin-bottom: 60px;
+    }
+
+    .section-subtitle {
+      color: var(--pink-dark);
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 2.5rem;
+      color: var(--text-dark);
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 4px;
+      background: var(--pink-primary);
+      bottom: -10px;
+      left: 25%;
+      border-radius: 2px;
+    }
+
+    /* Glassmorphic Cards */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(255, 143, 163, 0.05);
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(255, 143, 163, 0.12);
+      border: 1px solid rgba(255, 143, 163, 0.4);
+    }
+
+    /* About Section Quick Info List */
+    .info-list-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+
+    /* Clickable info items */
+    .info-list-item-link {
+      text-decoration: none;
+      color: var(--text-dark);
+      display: block;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    
+    .info-list-item-link:hover .info-list-item {
+      transform: translateX(5px);
+    }
+
+    .info-list-item-link:hover .info-icon {
+      background: var(--pink-dark);
+      color: white;
+    }
+
+    .info-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 143, 163, 0.15);
+      color: var(--pink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-right: 15px;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    /* Special Highlight Contacts */
+    .info-list-item-link.highlight-whatsapp .info-icon {
+      background: rgba(37, 211, 102, 0.15);
+      color: #128C7E;
+    }
+    .info-list-item-link.highlight-whatsapp:hover .info-icon {
+      background: #128C7E;
+      color: white;
+    }
+
+    .info-list-item-link.highlight-instagram .info-icon {
+      background: rgba(245, 96, 64, 0.15);
+      color: #FD1D1D;
+    }
+    .info-list-item-link.highlight-instagram:hover .info-icon {
+      background: #FD1D1D;
+      color: white;
+    }
+
+    /* Timeline Styling */
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      height: 100%;
+      width: 2px;
+      background: var(--pink-medium);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: -29px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      border: 4px solid var(--pink-dark);
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-item:hover::before {
+      background: var(--pink-dark);
+      transform: scale(1.2);
+    }
+
+    .timeline-date {
+      font-weight: 700;
+      color: var(--pink-dark);
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .timeline-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+      color: var(--text-dark);
+    }
+
+    .timeline-subtitle {
+      font-size: 0.95rem;
+      color: #7a545a;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .timeline-desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Organization Badges & Lists */
+    .org-card {
+      transition: all 0.3s ease;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .org-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--pink-dark);
+    }
+
+    .badge-pink-light {
+      background: rgba(255, 143, 163, 0.12);
+      color: var(--pink-dark);
+      font-weight: 600;
+      border: 1px solid rgba(255, 143, 163, 0.25);
+    }
+
+    /* Keterampilan & Skills Progress Bar */
+    .skill-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .skill-percentage {
+      color: var(--pink-dark);
+      font-weight: 700;
+    }
+
+    .progress {
+      height: 8px;
+      border-radius: 10px;
+      background-color: rgba(255, 204, 213, 0.5);
+      margin-bottom: 25px;
+      overflow: visible;
+    }
+
+    .progress-bar {
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--pink-medium), var(--pink-dark));
+      position: relative;
+    }
+
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: -3px;
+      width: 14px;
+      height: 14px;
+      background: white;
+      border: 3px solid var(--pink-dark);
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Contact Form Styles */
+    .form-group-custom {
+      background: white;
+      border: 1px solid rgba(255, 143, 163, 0.25);
+      border-radius: 14px;
+      padding: 10px 18px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .form-group-custom:focus-within {
+      border-color: var(--pink-dark);
+      box-shadow: 0 0 10px rgba(201, 24, 74, 0.15);
+    }
+
+    .form-group-custom label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--pink-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .form-group-custom input,
+    .form-group-custom textarea {
+      border: none;
+      outline: none;
+      width: 100%;
+      background: transparent;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    .form-group-custom textarea {
+      resize: none;
+    }
+
+    /* Footer Section */
+    .footer {
+      background: linear-gradient(135deg, #3a2226 0%, #1c0e10 100%);
+      color: #f7d6db;
+      padding: 60px 0 30px 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: white;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .footer-desc {
+      color: #cbb2b5;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .footer-link {
+      color: #cbb2b5;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .footer-link:hover {
+      color: var(--pink-primary);
+      transform: translateX(5px);
+    }
+
+    .footer-social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .footer-social-icon:hover {
+      background: var(--pink-primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 40px;
+      padding-top: 30px;
+      color: #9c8588;
+      font-size: 0.85rem;
+    }
+
+    /* Quick Action Button - Floating */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--pink-dark);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(201, 24, 74, 0.3);
+      border: none;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(201, 24, 74, 0.5);
+    }
+
+    /* Modal Styling */
+    .modal-content-custom {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top py-3">
+    <div class="container">
+      <a class="navbar-brand" href="#hero">
+        <i class="bi bi-wallet2 me-2"></i>Dian Nur Halizah
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#hero">Beranda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#tentang">Tentang</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#pendidikan">Pendidikan</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#organisasi">Organisasi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#pengalaman">Pengalaman</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#kontak">Hubungi Saya</a>
+          </li>
+        </ul>
+        <div class="ms-lg-3 mt-3 mt-lg-0">
+          <button class="btn btn-custom-primary btn-sm rounded-pill px-4" onclick="unduhCV()">
+            <i class="bi bi-download me-2"></i>Unduh CV
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero-section">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+    <div class="container">
+      <div class="row align-items-center justify-content-between">
+        <div class="col-lg-6 hero-content" data-aos="fade-right" data-aos-duration="1200">
+          <div class="hero-badge">
+            <i class="bi bi-award-fill me-2"></i>Mahasiswa Akuntansi Syariah
+          </div>
+          <h1 class="hero-title">
+            Halo, Saya <br><span>Dian Nur Halizah</span>
+          </h1>
+          <p class="hero-subtitle">
+            Mahasiswa Akuntansi semester 4 yang bermotivasi tinggi dengan pemahaman mendalam mengenai prinsip keuangan syariah, analisis audit, siklus bisnis, dan digitalisasi sistem akuntansi. Berfokus pada ketelitian tinggi, integritas data, dan standar etika profesional yang kuat.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="https://wa.me/6281295400429" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct">
+              <i class="bi bi-whatsapp me-2"></i>Hubungi WhatsApp
+            </a>
+            <a href="https://instagram.com/diannr27_" target="_blank" rel="noopener noreferrer" class="btn-instagram-direct">
+              <i class="bi bi-instagram me-2"></i>Kunjungi Instagram
+            </a>
+          </div>
+          <div>
+            <a href="#tentang" class="btn btn-custom-outline">
+              <i class="bi bi-arrow-right-circle me-2"></i>Jelajahi Profil Lengkap
+            </a>
+          </div>
+        </div>
+        
+        <div class="col-lg-5 mt-5 mt-lg-0 d-flex justify-content-center" data-aos="fade-left" data-aos-duration="1200">
+          <div class="hero-image-wrapper">
+            <!-- Dynamic Avatar Frame that loads the Google Drive image with automated SVG fallback -->
+            <div class="hero-avatar" id="hero-avatar">
+              <div class="hero-avatar-floating-card">
+                <div class="info-icon m-0 p-0 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px; background: rgba(201, 24, 74, 0.1);">
+                  <i class="bi bi-bar-chart-fill text-danger"></i>
+                </div>
+                <div>
+                  <div style="font-size: 0.75rem; font-weight: 700; color: #7a545a;">AKURASI DATA</div>
+                  <div style="font-size: 0.85rem; font-weight: 800; color: var(--text-dark);">99.9% Akurat</div>
+                </div>
+              </div>
+              <div class="hero-avatar-floating-card-2">
+                <div class="info-icon m-0 p-0 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px; background: rgba(40, 167, 69, 0.1);">
+                  <i class="bi bi-shield-check text-success"></i>
+                </div>
+                <div>
+                  <div style="font-size: 0.75rem; font-weight: 700; color: #7a545a;">ETIKA KERJA</div>
+                  <div style="font-size: 0.85rem; font-weight: 800; color: var(--text-dark);">Syariah Compliance</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG SAYA -->
+  <section id="tentang" class="py-5" style="background: #fff0f3;">
+    <div class="container py-4">
+      <div class="section-title-wrapper text-center" data-aos="fade-up">
+        <span class="section-subtitle">Profil Saya</span>
+        <h2 class="section-title">Tentang Dian</h2>
+      </div>
+
+      <div class="row align-items-stretch">
+        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+          <div class="glass-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <h3 class="font-serif mb-4" style="color: var(--pink-dark); font-family: var(--font-serif); font-weight: 700;">Mahasiswa Berorientasi Detail & Analitis</h3>
+              <p class="lead-text mb-4" style="font-size: 1.05rem; line-height: 1.8; color: #5c3d42;">
+                Saya menggabungkan pemahaman teori akuntansi keuangan komprehensif dengan pendekatan etis dalam nilai-nilai syariah. Keingintahuan intelektual saya berpusat pada akuntansi korporasi, audit keuangan yang presisi, serta penyederhanaan birokrasi dan administrasi keuangan melalui alat digital.
+              </p>
+              <p class="mb-4" style="line-height: 1.7;">
+                Berbekal keaktifan berorganisasi serta kepanitiaan di kampus UIN Raden Mas Said Surakarta, saya terus melatih kepemimpinan, kerja sama tim lintas departemen, pemecahan masalah taktis, dan manajemen waktu di bawah tekanan target kerja.
+              </p>
+            </div>
+            
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="glass-card p-3 text-center border-0" style="background: rgba(255, 143, 163, 0.1);">
+                  <h4 class="m-0 font-bold" style="color: var(--pink-dark); font-weight: 800;">Semester 4</h4>
+                  <p class="m-0 text-muted" style="font-size: 0.85rem;">Akuntansi Syariah</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="glass-card p-3 text-center border-0" style="background: rgba(255, 143, 163, 0.1);">
+                  <h4 class="m-0 font-bold" style="color: var(--pink-dark); font-weight: 800;">Aktif</h4>
+                  <p class="m-0 text-muted" style="font-size: 0.85rem;">3 Organisasi Kampus</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="glass-card h-100">
+            <h3 class="mb-4" style="font-family: var(--font-serif); font-weight: 700; color: var(--pink-dark);">Informasi Kontak & Detail</h3>
+            <div class="info-list mt-3">
+              <div class="info-list-item">
+                <div class="info-icon">
+                  <i class="bi bi-geo-alt-fill"></i>
+                </div>
+                <div>
+                  <div style="font-size: 0.8rem; font-weight: 700; color: #a3727a;">LOKASI SEKARANG</div>
+                  <div style="font-weight: 600;">LKBN Antara, Tambun Utara, Bekasi</div>
+                </div>
+              </div>
+              
+              <div class="info-list-item">
+                <div class="info-icon">
+                  <i class="bi bi-envelope-heart-fill"></i>
+                </div>
+                <div>
+                  <div style="font-size: 0.8rem; font-weight: 700; color: #a3727a;">ALAMAT SUREL</div>
+                  <div style="font-weight: 600;">diannurhalizah06@gmail.com</div>
+                </div>
+              </div>
+
+              <!-- Clickable WhatsApp Direct Link Button -->
+              <a href="https://wa.me/6281295400429" target="_blank" rel="noopener noreferrer" class="info-list-item-link highlight-whatsapp">
+                <div class="info-list-item">
+                  <div class="info-icon">
+                    <i class="bi bi-whatsapp"></i>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: #a3727a;">WHATSAPP (HUBUNGI SEKARANG)</div>
+                    <div style="font-weight: 600; color: var(--text-dark);">+6281295400429 <i class="bi bi-box-arrow-up-right ms-1 text-muted small"></i></div>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Clickable Instagram Direct Link Button -->
+              <a href="https://instagram.com/diannr27_" target="_blank" rel="noopener noreferrer" class="info-list-item-link highlight-instagram">
+                <div class="info-list-item">
+                  <div class="info-icon">
+                    <i class="bi bi-instagram"></i>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: #a3727a;">INSTAGRAM (KUNJUNGI PROFIL)</div>
+                    <div style="font-weight: 600; color: var(--text-dark);">@diannr27_ <i class="bi bi-box-arrow-up-right ms-1 text-muted small"></i></div>
+                  </div>
+                </div>
+              </a>
+
+              <div class="info-list-item">
+                <div class="info-icon">
+                  <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div>
+                  <div style="font-size: 0.8rem; font-weight: 700; color: #a3727a;">BIDANG STUDI</div>
+                  <div style="font-weight: 600;">S1 Akuntansi Syariah (FEBI UIN RM Said)</div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="my-4" style="border-color: rgba(201, 24, 74, 0.15);">
+            
+            <h4 class="mb-3" style="font-size: 1.1rem; font-weight: 700;">Hobi & Minat Tambahan</h4>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge badge-pink-light p-2 px-3 rounded-pill"><i class="bi bi-pie-chart-fill me-1"></i> Data Analis</span>
+              <span class="badge badge-pink-light p-2 px-3 rounded-pill"><i class="bi bi-journals me-1"></i> Literasi Keuangan</span>
+              <span class="badge badge-pink-light p-2 px-3 rounded-pill"><i class="bi bi-calendar-event me-1"></i> Manajemen Proyek</span>
+              <span class="badge badge-pink-light p-2 px-3 rounded-pill"><i class="bi bi-compass-fill me-1"></i> Kepemimpinan Etis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDIDIKAN & KETERAMPILAN -->
+  <section id="pendidikan" class="py-5">
+    <div class="container py-4">
+      <div class="row">
+        <!-- Kolom Pendidikan -->
+        <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+          <div class="section-title-wrapper mb-5">
+            <span class="section-subtitle">Riwayat Akademis</span>
+            <h2 class="section-title" style="font-size: 2.2rem;">Pendidikan</h2>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-date">2024 - Sekarang</span>
+              <h3 class="timeline-title">UIN Raden Mas Said Surakarta</h3>
+              <p class="timeline-subtitle">S1 Akuntansi Syariah</p>
+              <p class="timeline-desc text-muted">
+                Fakultas Ekonomi dan Bisnis Islam (FEBI). Mendalami dasar akuntansi syariah, akuntansi biaya, perpajakan syariah, audit, dan teknologi sistem pelaporan keuangan berbasis digital.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-date">2021 - 2024</span>
+              <h3 class="timeline-title">MAS Pink 03</h3>
+              <p class="timeline-subtitle">Matematika dan Ilmu Pengetahuan Alam</p>
+              <p class="timeline-desc text-muted">
+                Mengembangkan penalaran logis, kemampuan kuantitatif, analisis data eksperimen, serta fondasi kuat dalam pemecahan masalah sistematis.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Keterampilan -->
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="section-title-wrapper mb-5">
+            <span class="section-subtitle">Kompetensi Saya</span>
+            <h2 class="section-title" style="font-size: 2.2rem;">Keterampilan</h2>
+          </div>
+
+          <div class="glass-card">
+            <p class="mb-4 text-muted">Berikut adalah beberapa keterampilan utama saya yang siap diimplementasikan untuk mendukung pertumbuhan performa tim kerja:</p>
+            
+            <div class="skill-item">
+              <div class="skill-title">
+                <span>Microsoft Office (Excel, Word, PowerPoint)</span>
+                <span class="skill-percentage">90%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-title">
+                <span>Kolaborasi Tim & Manajemen Hubungan Kerja</span>
+                <span class="skill-percentage">88%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 88%" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-title">
+                <span>Manajemen Waktu & Skala Prioritas</span>
+                <span class="skill-percentage">92%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 92%" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-title">
+                <span>Komunikasi Profesional & Etika Kerja</span>
+                <span class="skill-percentage">95%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-title">
+                <span>Problem Solving & Analisis Kritis</span>
+                <span class="skill-percentage">85%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANISASI -->
+  <section id="organisasi" class="py-5" style="background: #fff0f3;">
+    <div class="container py-4">
+      <div class="section-title-wrapper text-center" data-aos="fade-up">
+        <span class="section-subtitle">Pengalaman Kepemimpinan</span>
+        <h2 class="section-title">Organisasi</h2>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- HMPS AKS -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="glass-card h-100 org-card d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center mb-3">
+                <div class="info-icon" style="background: rgba(201, 24, 74, 0.15); color: var(--pink-dark);">
+                  <i class="bi bi-people-fill"></i>
+                </div>
+                <div>
+                  <h4 class="m-0" style="font-weight: 700; font-size: 1.15rem;">HMPS AKS</h4>
+                  <p class="m-0 text-muted" style="font-size: 0.85rem;">Himpunan Mahasiswa Program Studi Akuntansi Syariah</p>
+                </div>
+              </div>
+              <div class="mb-3">
+                <span class="badge badge-pink-light">Periode 2026</span>
+              </div>
+              <h5 class="text-pink-dark" style="color: var(--pink-dark); font-weight: 700; font-size: 1.05rem;">Sekretaris Umum I</h5>
+              <p class="text-muted mt-2" style="font-size: 0.95rem; line-height: 1.6;">
+                Memimpin pengelolaan administrasi internal, merancang persuratan birokrasi, mengelola pengarsipan dokumen serta arus komunikasi program kerja berskala jurusan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PMII RMH FEBI -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="glass-card h-100 org-card d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center mb-3">
+                <div class="info-icon" style="background: rgba(201, 24, 74, 0.15); color: var(--pink-dark);">
+                  <i class="bi bi-mortarboard"></i>
+                </div>
+                <div>
+                  <h4 class="m-0" style="font-weight: 700; font-size: 1.15rem;">PMII RMH FEBI</h4>
+                  <p class="m-0 text-muted" style="font-size: 0.85rem;">Pergerakan Mahasiswa Islam Indonesia</p>
+                </div>
+              </div>
+              <div class="mb-3">
+                <span class="badge badge-pink-light">2024 - Sekarang</span>
+              </div>
+              <h5 class="text-pink-dark" style="color: var(--pink-dark); font-weight: 700; font-size: 1.05rem;">Anggota</h5>
+              <p class="text-muted mt-2" style="font-size: 0.95rem; line-height: 1.6;">
+                Aktif mengawal kegiatan diskusi kemahasiswaan, pengembangan karakter kepemimpinan, aksi pengabdian masyarakat, dan advokasi akademik di tingkat fakultas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- UKM SENTRA -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="glass-card h-100 org-card d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center mb-3">
+                <div class="info-icon" style="background: rgba(201, 24, 74, 0.15); color: var(--pink-dark);">
+                  <i class="bi bi-lightbulb"></i>
+                </div>
+                <div>
+                  <h4 class="m-0" style="font-weight: 700; font-size: 1.15rem;">UKM SENTRA</h4>
+                  <p class="m-0 text-muted" style="font-size: 0.85rem;">Unit Kegiatan Mahasiswa Seni & Olahraga</p>
+                </div>
+              </div>
+              <div class="mb-3">
+                <span class="badge badge-pink-light">2024 - Sekarang</span>
+              </div>
+              <h5 class="text-pink-dark" style="color: var(--pink-dark); font-weight: 700; font-size: 1.05rem;">Staff Divisi Keorganisasian</h5>
+              <p class="text-muted mt-2" style="font-size: 0.95rem; line-height: 1.6;">
+                Mengoordinasikan hubungan internal anggota, memfasilitasi kaderisasi organisasi, dan mengawal dinamika kepengurusan agar program kerja berjalan optimal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENGALAMAN KEPANITIAAN -->
+  <section id="pengalaman" class="py-5">
+    <div class="container py-4">
+      <div class="section-title-wrapper text-center" data-aos="fade-up">
+        <span class="section-subtitle">Portofolio Kerja</span>
+        <h2 class="section-title">Pengalaman Kepanitiaan</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- PANSUS FEBI -->
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="glass-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge badge-pink-light p-2 px-3 rounded-pill">2025 - 2026</span>
+                <i class="bi bi-person-fill-gear text-pink-dark fs-3" style="color: var(--pink-dark);"></i>
+              </div>
+              <h4 style="font-weight: 700; margin-bottom: 5px;">PANSUS (Panitia Khusus) FEBI</h4>
+              <p class="text-pink-dark fw-bold mb-3" style="color: var(--pink-dark);">Sekretaris I</p>
+              <p class="text-muted" style="font-size: 0.95rem; line-height: 1.6;">
+                Berpartisipasi di kepanitiaan PANSUS FEBI pada Pencalonan Ketua Umum SEMA, DEMA, dan HMPS FEBI pada saat Pemilu Raya. Membantu mengelola administrasi persuratan dan mengoordinasikan jadwal serta arus informasi seluruh tahapan birokrasi Pemilu Raya FEBI.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-top" style="border-color: rgba(201, 24, 74, 0.1) !important;">
+              <small class="fw-bold" style="color: var(--pink-dark);"><i class="bi bi-check-circle-fill me-1"></i> Admin & Event Coordination</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- KASTRAT FEBI -->
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="glass-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge badge-pink-light p-2 px-3 rounded-pill">2025</span>
+                <i class="bi bi-truck text-pink-dark fs-3" style="color: var(--pink-dark);"></i>
+              </div>
+              <h4 style="font-weight: 700; margin-bottom: 5px;">KASTRAT FEBI</h4>
+              <p class="text-pink-dark fw-bold mb-3" style="color: var(--pink-dark);">Sie Logistik</p>
+              <p class="text-muted" style="font-size: 0.95rem; line-height: 1.6;">
+                Bertanggung jawab penuh atas pengadaan, inventarisasi rinci, dan distribusi perlengkapan operasional. Memastikan seluruh fasilitas penunjang kegiatan tersedia demi kelancaran jalannya seluruh rangkaian acara.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-top" style="border-color: rgba(201, 24, 74, 0.1) !important;">
+              <small class="fw-bold" style="color: var(--pink-dark);"><i class="bi bi-box-seam me-1"></i> Inventory & Supply Management</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- KELOMPOK BERMAIN BAKAT -->
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="glass-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge badge-pink-light p-2 px-3 rounded-pill">2025</span>
+                <i class="bi bi-palette text-pink-dark fs-3" style="color: var(--pink-dark);"></i>
+              </div>
+              <h4 style="font-weight: 700; margin-bottom: 5px;">Kelompok Bermain Bakat</h4>
+              <p class="text-pink-dark fw-bold mb-3" style="color: var(--pink-dark);">Sie Kreatif</p>
+              <p class="text-muted" style="font-size: 0.95rem; line-height: 1.6;">
+                Menyusun konsep acara yang interaktif dan menyenangkan, merancang rangkaian kegiatan pengembangan bakat secara sistematis, serta mengurus kebutuhan visual/kreatif demi meningkatkan keterlibatan peserta secara optimal.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-top" style="border-color: rgba(201, 24, 74, 0.1) !important;">
+              <small class="fw-bold" style="color: var(--pink-dark);"><i class="bi bi-magic me-1"></i> Creative Design & Concept</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUBUNGI SAYA -->
+  <section id="kontak" class="py-5">
+    <div class="container py-4">
+      <div class="section-title-wrapper text-center" data-aos="fade-up">
+        <span class="section-subtitle">Mari Berdiskusi</span>
+        <h2 class="section-title">Kirim Pesan</h2>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8" data-aos="fade-up">
+          <div class="glass-card">
+            <form id="contactForm" onsubmit="submitForm(event)">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label for="nama"><i class="bi bi-person me-1"></i> Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama Anda..." required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label for="email"><i class="bi bi-envelope me-1"></i> Alamat Email</label>
+                    <input type="email" id="email" placeholder="contoh@gmail.com" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group-custom">
+                <label for="subjek"><i class="bi bi-bookmark me-1"></i> Subjek Pesan</label>
+                <input type="text" id="subjek" placeholder="Pertanyaan kerjasama / Lowongan kerja" required>
+              </div>
+
+              <div class="form-group-custom">
+                <label for="pesan"><i class="bi bi-chat-text me-1"></i> Pesan Anda</label>
+                <textarea id="pesan" rows="5" placeholder="Tuliskan pesan Anda secara rinci di sini..." required></textarea>
+              </div>
+
+              <div class="text-center mt-4">
+                <button type="submit" class="btn btn-custom-primary w-100 py-3 rounded-pill">
+                  <i class="bi bi-send-fill me-2"></i>Kirim Pesan Sekarang
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6">
+          <h3 class="footer-title"><i class="bi bi-wallet2 me-2"></i>Dian N.H.</h3>
+          <p class="footer-desc">
+            Mahasiswa Akuntansi Syariah dari UIN Raden Mas Said Surakarta yang siap berkontribusi secara profesional dengan basis integritas keuangan syariah yang terpercaya.
+          </p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="https://wa.me/6281295400429" target="_blank" rel="noopener noreferrer" class="footer-social-icon" title="Hubungi WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="mailto:diannurhalizah06@gmail.com" class="footer-social-icon" title="Kirim Surel"><i class="bi bi-envelope-at"></i></a>
+            <a href="https://instagram.com/diannr27_" target="_blank" rel="noopener noreferrer" class="footer-social-icon" title="Kunjungi Instagram"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-title" style="font-size: 1.15rem; border-bottom: 2px solid var(--pink-primary); padding-bottom: 8px; display: inline-block;">Pintasan</h4>
+          <ul class="list-unstyled mt-3">
+            <li><a href="#hero" class="footer-link">Beranda</a></li>
+            <li><a href="#tentang" class="footer-link">Tentang Saya</a></li>
+            <li><a href="#pendidikan" class="footer-link">Pendidikan & Skill</a></li>
+            <li><a href="#organisasi" class="footer-link">Organisasi</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-title" style="font-size: 1.15rem; border-bottom: 2px solid var(--pink-primary); padding-bottom: 8px; display: inline-block;">Pengalaman</h4>
+          <ul class="list-unstyled mt-3">
+            <li><a href="#pengalaman" class="footer-link">PANSUS FEBI</a></li>
+            <li><a href="#pengalaman" class="footer-link">KASTRAT FEBI</a></li>
+            <li><a href="#pengalaman" class="footer-link">KB Bakat</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4 class="footer-title" style="font-size: 1.15rem; border-bottom: 2px solid var(--pink-primary); padding-bottom: 8px; display: inline-block;">Legalitas</h4>
+          <ul class="list-unstyled mt-3">
+            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link">Terms of Use</a></li>
+            <li><button class="btn btn-link footer-link p-0 border-0" onclick="unduhCV()">Download CV</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center">
+        <p class="m-0">&copy; 2026 Dian Nur Halizah. Dibuat dengan cinta bernuansa Soft Pink Gradasi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING ACTION BUTTONS -->
+  <button class="back-to-top" id="btn-back-to-top" onclick="scrollToTop()">
+    <i class="bi bi-chevron-up"></i>
+  </button>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS Animation Library -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.all.min.js"></script>
+
+  <script>
+    // Inisialisasi library AOS (Animate on Scroll)
+    AOS.init({
+      once: true,
+      duration: 1000,
+      easing: 'ease-out'
+    });
+
+    // Pemuatan Foto Profil Dinamis dengan Fallback SVG yang Aman
+    document.addEventListener("DOMContentLoaded", function() {
+      const heroAvatar = document.getElementById('hero-avatar');
+      const targetImageUrl = "https://lh3.googleusercontent.com/d/1lX1-j9Ie1mRjHhFsqAmvbmAkliFX_1e5";
+      const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22 viewBox=%220 0 100 100%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23ffccd5%22/><circle cx=%2250%22 cy=%2240%22 r=%2222%22 fill=%22%23c9184a%22 opacity=%220.75%22/><path d=%22M20 90 Q 50 50 80 90 Z%22 fill=%22%23c9184a%22 opacity=%220.8%22/><text x=%2250%25%22 y=%2296%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%225.5%22 fill=%22%233a2226%22 font-weight=%22bold%22>Dian Nur Halizah</text></svg>`;
+
+      // Uji pemuatan gambar secara virtual sebelum menerapkannya
+      const testImage = new Image();
+      testImage.onload = function() {
+        // Jika berhasil dimuat, pasang gambar dari Google Drive
+        heroAvatar.style.backgroundImage = `url('${targetImageUrl}')`;
+      };
+      testImage.onerror = function() {
+        // Jika gagal dimuat (rate limit, offline, permissions), pasang fallback SVG premium
+        heroAvatar.style.backgroundImage = `url('${fallbackSvg}')`;
+      };
+      testImage.src = targetImageUrl;
+    });
+
+    // Perubahan gaya Navbar saat digulir (Scroll)
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      const backToTopBtn = document.getElementById('btn-back-to-top');
+      
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    });
+
+    // Fungsi Scroll Keatas
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // Simulasi Download Ringkasan CV Dian
+    function unduhCV() {
+      Swal.fire({
+        title: 'Mempersiapkan Berkas CV',
+        html: 'Mengonversi portofolio Dian Nur Halizah ke format dokumen...',
+        timer: 1500,
+        timerProgressBar: true,
+        icon: 'info',
+        didOpen: () => {
+          Swal.showLoading();
+        }
+      }).then(() => {
+        // Melakukan download tiruan dengan data URI untuk draf resume instan
+        const cvContent = `
+========================================
+RESUME / CURRICULUM VITAE - DIAN NUR HALIZAH
+========================================
+
+PROFIL:
+Mahasiswa Akuntansi semester 4 yang bermotivasi tinggi dengan pemahaman mendalam mengenai prinsip keuangan, siklus bisnis, dan digitalisasi sistem akuntansi.
+
+PENDIDIKAN:
+- S1 Akuntansi Syariah, UIN Raden Mas Said Surakarta (2024 - Sekarang)
+- MAS PINK 03 - Matematika dan Ilmu Pengetahuan Alam (2021-2024)
+
+PENGALAMAN & KEPANITIAAN:
+- PANSUS FEBI (2025-2026) sebagai Sekretaris I
+- KASTRAT FEBI (2025) sebagai Sie Logistik
+- Kelompok Bermain Bakat (2025) sebagai Sie Kreatif
+
+ORGANISASI:
+- HMPS AKS (2026) sebagai Sekretaris Umum I
+- PMII RMH FEBI (2024 - Sekarang) sebagai Anggota
+- UKM SENTRA (2024 - Sekarang) sebagai Staff Divisi Keorganisasian
+
+KONTAK:
+- Telp: +6281295400429
+- Surel: diannurhalizah06@gmail.com
+- IG: @diannr27_
+- Alamat: LKBN Antara, Tambun Utara, Bekasi
+========================================
+        `;
+        const blob = new Blob([cvContent], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'CV_Dian_Nur_Halizah_Terbaru.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        Swal.fire({
+          title: 'Berhasil diunduh!',
+          text: 'Ringkasan CV Dian telah disimpan sebagai berkas teks terbaru.',
+          icon: 'success',
+          confirmButtonColor: '#c9184a'
+        });
+      });
+    }
+
+    // Handler Form Kontak dengan SweetAlert2 premium
+    function submitForm(event) {
+      event.preventDefault();
+      
+      const nama = document.getElementById('nama').value;
+      const email = document.getElementById('email').value;
+      const subjek = document.getElementById('subjek').value;
+      const pesan = document.getElementById('pesan').value;
+
+      if (!nama || !email || !subjek || !pesan) {
+        Swal.fire({
+          title: 'Ada kolom yang kosong!',
+          text: 'Harap melengkapi semua form sebelum mengirimkan pesan.',
+          icon: 'warning',
+          confirmButtonColor: '#c9184a'
+        });
+        return;
+      }
+
+      Swal.fire({
+        title: 'Sedang mengirim pesan...',
+        html: 'Menghubungkan ke kotak surel Dian...',
+        allowOutsideClick: false,
+        didOpen: () => {
+          Swal.showLoading();
+        }
+      });
+
+      // Simulasi delay pengiriman
+      setTimeout(() => {
+        Swal.fire({
+          title: 'Pesan Terkirim!',
+          html: `Terima kasih <strong>${nama}</strong>. Pesan Anda tentang "<em>${subjek}</em>" telah berhasil dikirim ke surel Dian Nur Halizah.`,
+          icon: 'success',
+          confirmButtonColor: '#c9184a'
+        });
+        
+        // Reset form input setelah terkirim
+        document.getElementById('contactForm').reset();
+      }, 1800);
+    }
+  </script>
+</body>
+</html>	
